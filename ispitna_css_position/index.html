@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ispitna</title>
+    <style>
+        .kartica {
+            width: 500px;
+            height: 300px;
+            border: 10px solid black;
+            padding-left: 20px;
+        }
+
+        .tekst {
+            margin-right: 200px;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        h1 {
+            text-align: center;
+        }
+
+        p {
+            font-size: 20px;
+        }
+
+        .profilna {
+            clip-path: circle(45%);
+            width: 200px;
+            height: 200px;
+            position: absolute;
+            top: 80px;
+            left: 300px;
+        }
+
+        .zastava {
+            width: 500px;
+            height: 300px;
+            position: relative;
+        }
+
+        .plava {
+            position: absolute;
+            width: 500px;
+            height: 150px;
+            background-color: lightskyblue;
+        }
+
+        .zelena {
+            position: absolute;
+            width: 500px;
+            height: 150px;
+            background-color: lime;
+            top: 150px;
+        }
+
+        .trokut {
+            width: 0px;
+            height: 0px;
+            border-left: 250px solid white;
+            border-top: 150px solid transparent;
+            border-bottom: 150px solid transparent;
+            position: absolute;
+            left: 5px;
+        }
+
+        .zvijezda {
+            width: 100px;
+            height: 100px;
+            background-color: crimson;
+            clip-path: polygon(50% 0%,
+                    61% 35%,
+                    98% 35%,
+                    68% 57%,
+                    79% 91%,
+                    50% 70%,
+                    21% 91%,
+                    32% 57%,
+                    2% 35%,
+                    39% 35%);
+            position: absolute;
+            top: 100px;
+            left: 30px
+        }
+
+        .naslov {
+            text-align: left;
+        }
+
+        .slika {
+            width: 400px;
+            height: 300px;
+            position: relative;
+            background-color: #BFE33A;
+        }
+
+        .krug1 {
+            position: absolute;
+            width: 220px;
+            height: 220px;
+            background-color: #5A9F48;
+            border-radius: 50%;
+            top: 40px;
+        }
+
+        .praznina1 {
+            position: absolute;
+            width: 150px;
+            height: 150px;
+            background-color: #BFE33A;
+            border-radius: 50%;
+            top: 75px;
+            left: 35px;
+        }
+
+        .krug2 {
+            position: absolute;
+            width: 220px;
+            height: 220px;
+            background-color: #5A9F48;
+            border-radius: 50%;
+            top: 40px;
+            left: 180px;
+        }
+
+        .praznina2 {
+            position: absolute;
+            width: 150px;
+            height: 150px;
+            background-color: #BFE33A;
+            border-radius: 50%;
+            top: 75px;
+            left: 215px;
+        }
+
+        .horiz {
+            position: absolute;
+            height: 30px;
+            width: 400px;
+            top: 130px;
+            background-color: #BFE33A;
+        }
+
+        .vert1 {
+            position: absolute;
+            height: 300px;
+            width: 30px;
+            left: 95px;
+            background-color: #BFE33A;
+        }
+
+        .vert2 {
+            position: absolute;
+            height: 300px;
+            width: 30px;
+            left: 275px;
+            background-color: #BFE33A;
+        }
+
+        .zadatak {
+            width: 500px;
+            height: 500px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="kartica">
+        <div class="tekst">
+            <h1>Marko Veseli</h1>
+            <p class="opis">Ucenik tehnicke skole, volim <br>
+                programiranje, kosarku i videoigre. <br>
+                <br>
+                Email: veselimarko040@gmail.com <br>
+                Telefon: +385 99 221 1945 <br>
+                <br>
+
+                <a href="https://web.facebook.com/?_rdc=1&_rdr">Facebook</a> <a
+                    href="https://www.instagram.com/?hl=en">Instagram</a>
+            </p>
+        </div>
+        <img class="profilna" src="slika.jpg" alt="profilna">
+    </div>
+
+    <h1 class="naslov">Zadatak- zastava</h1>
+
+    <div class="zastava">
+        <div class="plava"></div>
+        <div class="zelena"></div>
+        <div class="trokut"></div>
+        <div class="zvijezda"></div>
+    </div>
+    <h1 class="naslov">Zadatak- slika</h1>
+    <br>
+    <div class="slika">
+        <div class="krug1"></div>
+        <div class="krug2"></div>
+        <div class="praznina1"></div>
+        <div class="praznina2"></div>
+        <div class="horiz"></div>
+        <div class="vert1"></div>
+        <div class="vert2"></div>
+    </div>
+    <img class="zadatak" src="zadatak.png" alt="">
+</body>
+
+</html>

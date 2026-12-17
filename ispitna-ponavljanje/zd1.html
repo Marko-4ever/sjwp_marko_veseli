@@ -1,55 +1,80 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="hr">
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Prijenosno računalo</title>
     <style>
+        body {
+            background-color: #eef4fd;
+            font-family: Arial, sans-serif;
+        }
+
         .kartica {
-            width: 500px;
-            height: 250px;
-            border-radius: 10px;
-            background-color: aquamarine;
-            padding-top: 5px;
+            width: 800px;
+            height: 340px;
+            margin: 60px auto;
+            padding: 30px;
+            background-color: white;
+            border-radius: 20px;
         }
 
-        img {
+        .slika {
             float: left;
-            width: 200px;
-            height: 200px;
+            width: 400px;
+            margin-top: 20px;
         }
 
-        #naslov {
-            font-size: 24px;
-            margin-left: 250px;
+        .tekst {
+            margin-left: 440px;
         }
 
-        p {
-            font-size: 17px;
-            margin-left: 250px;
+        h1 {
+            font-size: 30px;
+            margin-top: 0px;
         }
 
-        #cijena {
-            margin-left: 250px;
-            color: blue;
+        .opis {
+            font-size: 16px;
+            line-height: 25px;
+        }
+
+        .cijena {
             font-size: 40px;
+            font-weight: bold;
+            color: #1060b8;
+        }
+
+        button {
+            background-color: #1060b8;
+            color: white;
+            font-size: 18px;
+            font-weight: bold;
+            padding: 15px 45px;
+            border: none;
+            border-radius: 8px;
         }
     </style>
 </head>
 
 <body>
+
     <div class="kartica">
-        <img src="laptop.jpg" alt="">
-        <h1 id="naslov">Prijenosno racunalo</h1>
-        <p>
-            Mocan i pouzdan laptop <br>
-            za posao, skolu i zabavu. <br>
-            Idealan izbor za sve koji <br>
-            zele performanse i mobilnost.
-        </p>
-        <h1 id="cijena">699 €</h1>
+        <img class="slika" src="laptop.jpg" alt="Laptop">
+
+        <div class="tekst">
+            <h1>Prijenosno računalo</h1>
+            <p class="opis">
+                Moćan i pouzdan laptop<br>
+                za posao, školu i zabavu.<br>
+                Idealan izbor za sve koji<br>
+                žele performanse i mobilnost.
+            </p>
+            <p class="cijena">699 €</p>
+            <button type="button">Saznaj više</button>
+        </div>
     </div>
+
 </body>
 
 </html>
