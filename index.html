@@ -6,84 +6,80 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Zadaće | Marko Veseli</title>
   <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
-      --bg: #080a14;
-      --card: rgba(255, 255, 255, 0.05);
-      --line: rgba(255, 255, 255, 0.11);
+      --bg: #07080f;
+      --card: rgba(20, 23, 40, 0.72);
+      --line: rgba(255, 255, 255, 0.1);
       --text: #eef0fb;
       --muted: #9aa0bd;
+      --ljubicasta: #a99cff;
+      --tirkizna: #6fe7dd;
+      --roza: #ffb3d1;
+      --zuta: #ffd27a;
+      --razmak: clamp(12px, 1.2vw, 20px);
     }
 
     body {
       min-height: 100vh;
-      display: grid;
-      place-items: center;
-      padding: 48px 20px;
+      padding: clamp(16px, 3vw, 48px);
       font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.65;
       color: var(--text);
       background: var(--bg);
       overflow-x: hidden;
     }
 
-    /* mekane obojene mrlje u pozadini koje se polako pomiču */
+    /* točkasta mreža u pozadini */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.09) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+
     .blob {
       position: fixed;
-      width: 55vmax;
-      height: 55vmax;
+      width: 60vmax;
+      height: 60vmax;
       border-radius: 50%;
-      opacity: 0.32;
-      z-index: -1;
+      opacity: 0.3;
+      z-index: -2;
       animation: plutaj 18s ease-in-out infinite alternate;
     }
+    .blob.a { top: -28vmax; left: -18vmax; background: radial-gradient(circle, #6d5dfc, transparent 65%); }
+    .blob.b { right: -25vmax; bottom: -30vmax; background: radial-gradient(circle, #00c2b8, transparent 65%); animation-delay: -9s; }
 
-    .blob.a {
-      top: -25vmax;
-      left: -20vmax;
-      background: radial-gradient(circle, #6d5dfc, transparent 65%);
-    }
+    @keyframes plutaj { to { transform: translate(8vmax, 6vmax) scale(1.15); } }
+    @keyframes udi { from { opacity: 0; transform: translateY(22px); } }
+    @keyframes preljev { to { background-position: -300% 0; } }
 
-    .blob.b {
-      right: -22vmax;
-      bottom: -28vmax;
-      background: radial-gradient(circle, #00c2b8, transparent 65%);
-      animation-delay: -9s;
-    }
-
-    @keyframes plutaj {
-      to {
-        transform: translate(8vmax, 6vmax) scale(1.15);
-      }
-    }
-
-    @keyframes udi {
-      from {
-        opacity: 0;
-        transform: translateY(18px);
-      }
-    }
-
-    main {
-      width: min(720px, 100%);
-    }
+    main { max-width: 1800px; margin: 0 auto; }
 
     header {
-      text-align: center;
-      margin-bottom: 40px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: clamp(20px, 3vw, 40px);
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--line);
       animation: udi 0.6s ease-out both;
     }
 
     h1 {
-      font-size: clamp(3rem, 12vw, 5.5rem);
-      line-height: 1.1;
-      letter-spacing: -0.04em;
-      background: linear-gradient(100deg, #a99cff, #6fe7dd, #ffb3d1, #a99cff);
+      font-size: clamp(3.5rem, 13vw, 12rem);
+      line-height: 1;
+      letter-spacing: -0.05em;
+    }
+
+    header h1 {
+      padding-bottom: 0.05em;
+      background: linear-gradient(100deg, var(--ljubicasta), var(--tirkizna), var(--roza), var(--ljubicasta));
       background-size: 300% 100%;
       background-clip: text;
       -webkit-background-clip: text;
@@ -91,146 +87,113 @@
       animation: preljev 10s linear infinite;
     }
 
-    @keyframes preljev {
-      to {
-        background-position: -300% 0;
-      }
-    }
+    header p { color: var(--muted); font-size: 1.1rem; letter-spacing: 0.2em; text-transform: uppercase; }
 
-    header p {
-      color: var(--muted);
-      margin-top: 8px;
-      font-size: 1.05rem;
-    }
-
+    /* zadaće */
     .zadace {
       list-style: none;
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
-      gap: 16px;
+      grid-template-columns: repeat(4, 1fr);
+      gap: var(--razmak);
+      margin-bottom: var(--razmak);
     }
-
-    .zadace li {
-      animation: udi 0.6s ease-out both;
-    }
-
-    .zadace li:nth-child(1) { animation-delay: 0.1s; --boja: #a99cff; }
-    .zadace li:nth-child(2) { animation-delay: 0.2s; --boja: #6fe7dd; }
-    .zadace li:nth-child(3) { animation-delay: 0.3s; --boja: #ffb3d1; }
-    .zadace li:nth-child(4) { animation-delay: 0.4s; --boja: #ffd27a; }
+    .zadace li { animation: udi 0.6s ease-out both; }
+    .zadace li:nth-child(1) { animation-delay: 0.1s; --boja: var(--ljubicasta); }
+    .zadace li:nth-child(2) { animation-delay: 0.18s; --boja: var(--tirkizna); }
+    .zadace li:nth-child(3) { animation-delay: 0.26s; --boja: var(--roza); }
+    .zadace li:nth-child(4) { animation-delay: 0.34s; --boja: var(--zuta); }
 
     .kartica {
-      display: flex;
-      align-items: center;
-      gap: 18px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-content: space-between;
+      gap: 28px 12px;
       height: 100%;
-      padding: 22px;
-      border: 1px solid var(--line);
-      border-radius: 20px;
-      background: var(--card);
+      padding: 24px;
       color: inherit;
       text-decoration: none;
+    }
+    .broj { grid-column: 1 / -1; font-size: clamp(3rem, 5vw, 5rem); font-weight: 900; line-height: 1; color: var(--boja); letter-spacing: -0.04em; }
+    .naslov { display: block; font-size: 1.3rem; font-weight: 700; }
+    .opis { display: block; color: var(--muted); }
+    .strelica { align-self: end; font-size: 2rem; line-height: 1; color: var(--boja); transition: transform 0.25s; }
+
+    /* zajednički izgled kartica + svjetlo koje prati miš */
+    .kartica, .blok {
+      position: relative;
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      background: var(--card);
       transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
     }
-
-    a.kartica:hover,
-    a.kartica:focus-visible {
-      transform: translateY(-5px);
+    .kartica::after, .blok::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      background: radial-gradient(420px circle at var(--x, 50%) var(--y, 50%), rgba(169, 156, 255, 0.16), transparent 60%);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    .kartica:hover::after, .blok:hover::after { opacity: 1; }
+    .blok:hover { border-color: rgba(169, 156, 255, 0.45); }
+    a.kartica:hover, a.kartica:focus-visible {
+      transform: translateY(-6px);
       border-color: var(--boja);
-      box-shadow: 0 14px 40px -16px var(--boja);
+      box-shadow: 0 18px 50px -18px var(--boja);
       outline: none;
     }
+    a.kartica:hover .strelica { transform: translateX(6px) rotate(-45deg); }
+    .prazna { border-style: dashed; opacity: 0.5; }
 
-    .broj {
-      display: grid;
-      place-items: center;
-      flex-shrink: 0;
-      width: 52px;
-      height: 52px;
-      border-radius: 14px;
-      background: var(--boja);
-      color: var(--bg);
-      font-weight: 800;
-      font-size: 1.15rem;
-    }
+    /* ostali sadržaj: mreža od 12 stupaca */
+    .sadrzaj { display: grid; grid-template-columns: repeat(12, 1fr); gap: var(--razmak); }
+    .blok { grid-column: span 3; min-width: 0; padding: 26px; animation: udi 0.6s ease-out 0.4s both; }
+    .s-slika { grid-column: span 6; grid-row: span 2; display: flex; flex-direction: column; }
+    .s-video, .s-liste { grid-column: 1 / -1; }
 
-    .naslov {
-      display: block;
-      font-weight: 700;
-      font-size: 1.15rem;
-    }
+    .blok h1, .blok h3 { font-size: 1.15rem; line-height: 1.4; letter-spacing: 0; margin-bottom: 12px; color: var(--ljubicasta); }
+    .blok h4 { color: var(--tirkizna); margin-bottom: 6px; }
 
-    .opis {
-      display: block;
-      color: var(--muted);
-      font-size: 0.92rem;
-      margin-top: 2px;
-    }
+    .s-slika img { flex: 1; width: 100%; height: 0; min-height: 300px; object-fit: cover; border-radius: 14px; }
 
-    .strelica {
-      margin-left: auto;
-      font-size: 1.4rem;
-      color: var(--boja);
-      transition: transform 0.25s;
-    }
+    .s-danas p { font-size: clamp(1.8rem, 2.6vw, 2.8rem); line-height: 1.3; font-weight: 700; }
+    var { display: block; font-size: clamp(1.7rem, 2.4vw, 2.6rem); }
+    .s-sub p { font-size: clamp(3rem, 5vw, 5rem); font-weight: 800; }
+    mark { background: var(--zuta); color: var(--bg); padding: 0 10px; border-radius: 8px; }
+    code { display: inline-block; margin-top: 10px; padding: 6px 14px; border-radius: 8px; font-size: 1.2rem; background: rgba(111, 231, 221, 0.12); color: var(--tirkizna); }
 
-    a.kartica:hover .strelica {
-      transform: translateX(6px);
-    }
+    .s-video { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); gap: var(--razmak); }
+    .s-video h3 { grid-column: 1 / -1; margin: 0; }
+    .s-video br { display: none; }
+    .s-video iframe { width: 100%; height: clamp(230px, 28vw, 460px); border: 0; border-radius: 14px; }
 
-    /* prazne zadaće, još nemaju link */
-    .prazna {
-      border-style: dashed;
-      opacity: 0.55;
-    }
+    .s-citat { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 32px; grid-column: 1 / -1; }
+    .s-citat h3 { width: 100%; margin: 0; }
+    blockquote { border-left: 4px solid var(--roza); padding-left: 20px; font-size: clamp(1.4rem, 2.4vw, 2.4rem); font-style: italic; }
+    cite { color: var(--muted); }
 
-
-    /* ostali sadržaj stranice */
-    body { display: block; }
-    main { margin: 0 auto; width: min(820px, 100%); }
-    .sadrzaj {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr));
-      gap: 16px;
-      margin-top: 16px;
-    }
-    .blok {
-      min-width: 0;
-      padding: 26px;
-      border: 1px solid var(--line);
-      border-radius: 20px;
-      background: var(--card);
-      line-height: 1.7;
-      animation: udi 0.6s ease-out 0.5s both;
-    }
-    .siroki { grid-column: 1 / -1; }
-    .blok h1, .blok h3 { font-size: 1.25rem; line-height: 1.4; letter-spacing: 0; margin-bottom: 12px; }
-    .blok h1, .blok h3 {
-      background: none;
-      color: #a99cff;
-      animation: none;
-    }
-    .blok h4 { color: #6fe7dd; margin: 18px 0 6px; }
-    .blok img, .blok iframe { display: block; width: 100%; border: 0; border-radius: 12px; }
-    .blok img { height: auto; }
-    .blok iframe { height: auto; aspect-ratio: 16 / 9; }
-    .blok br { display: none; }
-    .blok iframe + br + iframe { margin-top: 16px; }
-    .blok ul, .blok ol:not(.zadace) { padding-left: 24px; }
-    .blok li { animation: none; }
-    mark { background: #ffd27a; color: var(--bg); padding: 1px 7px; border-radius: 6px; }
-    code { background: rgba(111, 231, 221, 0.12); color: #6fe7dd; padding: 3px 8px; border-radius: 6px; }
-    var { font-size: 1.4rem; }
-    blockquote { border-left: 4px solid #ffb3d1; padding-left: 16px; font-size: 1.15rem; font-style: italic; }
-    cite { display: block; margin-top: 8px; color: var(--muted); }
-    dt { font-weight: 700; color: #ffd27a; }
+    .s-liste { columns: 3 250px; column-gap: 48px; column-rule: 1px solid var(--line); }
+    .s-liste > * { break-inside: avoid; }
+    .s-liste h3 { column-span: all; }
+    .s-liste h4 { break-after: avoid; }
+    .s-liste ul, .s-liste ol { padding-left: 24px; margin-bottom: 14px; }
+    .s-liste ul ul, .s-liste ul ol, .s-liste ol ul, .s-liste ol ol { margin-bottom: 0; }
+    dt { font-weight: 700; color: var(--zuta); }
     dd { margin: 0 0 8px 20px; }
 
+    @media (max-width: 1100px) {
+      .zadace { grid-template-columns: repeat(2, 1fr); }
+      .blok { grid-column: span 6; }
+      .s-slika, .s-video, .s-liste, .s-citat { grid-column: 1 / -1; }
+    }
+    @media (max-width: 650px) {
+      .zadace { grid-template-columns: 1fr; }
+      .blok { grid-column: 1 / -1; }
+    }
     @media (prefers-reduced-motion: reduce) {
-      * {
-        animation: none !important;
-        transition: none !important;
-      }
+      * { animation: none !important; transition: none !important; }
     }
   </style>
 </head>
@@ -287,36 +250,36 @@
     </ol>
 
     <div class="sadrzaj">
-      <section class="blok siroki">
+      <section class="blok s-slika">
         <h1>Slika iz lokalnog repozitorija</h1>
-  <img src="./slike/honda.avif" alt="slika honde" width="800" />
+        <img src="./slike/honda.avif" alt="slika honde" width="800" />
       </section>
-      <section class="blok">
+      <section class="blok s-danas">
         <!--Mark tag-->
-  <p>Danas je <mark>sunčan</mark> dan</p>
+        <p>Danas je <mark>sunčan</mark> dan</p>
       </section>
-      <section class="blok">
+      <section class="blok s-pitagora">
         <!--superscript i var-->
-  <h3>Pitagorin poučak</h3>
-  <p>
-    <var>a<sup>2</sup> + b<sup>2</sup> = c<sup>2</sup></var>
-  </p>
+        <h3>Pitagorin poučak</h3>
+        <p>
+          <var>a<sup>2</sup> + b<sup>2</sup> = c<sup>2</sup></var>
+        </p>
       </section>
-      <section class="blok">
+      <section class="blok s-kod">
         <!-- Code tag -->
-  <h3>Prikaz koda</h3>
-  <p>Za definiranje varijable u C koristimo <code>int a = 3;</code></p>
+        <h3>Prikaz koda</h3>
+        <p>Za definiranje varijable u C koristimo <code>int a = 3;</code></p>
       </section>
-      <section class="blok">
+      <section class="blok s-sub">
         <!-- sub element -->
-  <h3>Sub element</h3>
-  <p>H<sub>2</sub>O</p>
+        <h3>Sub element</h3>
+        <p>H<sub>2</sub>O</p>
       </section>
-      <section class="blok siroki">
+      <section class="blok s-video">
         <!-- dodavanje youtub linka i dijela mape -->
-  <h3>Youtube link</h3>
-  <iframe width="560" height="315" src="https://www.youtube.com/embed/6Jx9si0irjc?si=QVAyPE-UiNBhPyLB"
-    title="YouTube video player" frameborder="0" allow="
+        <h3>Youtube link</h3>
+        <iframe width="560" height="315" src="https://www.youtube.com/embed/6Jx9si0irjc?si=QVAyPE-UiNBhPyLB"
+          title="YouTube video player" frameborder="0" allow="
         accelerometer;
         autoplay;
         clipboard-write;
@@ -325,72 +288,82 @@
         picture-in-picture;
         web-share;
       " referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-  <br />
-  <iframe
-    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d7965.741208993477!2d18.18246134547759!3d45.09968599317183!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x4765dfbbc8b22da1%3A0x60e7a9f0cb33799a!2sMesnica%20Bebrinka!5e0!3m2!1shr!2shr!4v1790246249210!5m2!1shr!2shr"
-    width="600" height="450" style="border: 0" allowfullscreen="" loading="lazy"
-    referrerpolicy="strict-origin-when-cross-origin"></iframe>
+        <br />
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d7965.741208993477!2d18.18246134547759!3d45.09968599317183!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x4765dfbbc8b22da1%3A0x60e7a9f0cb33799a!2sMesnica%20Bebrinka!5e0!3m2!1shr!2shr!4v1790246249210!5m2!1shr!2shr"
+          width="600" height="450" style="border: 0" allowfullscreen="" loading="lazy"
+          referrerpolicy="strict-origin-when-cross-origin"></iframe>
       </section>
-      <section class="blok siroki">
+      <section class="blok s-citat">
         <!-- Blockquote i cite elementi -->
-  <h3>Blockquote i cite elementi</h3>
-  <blockquote>
-    <p>upornost i volja osnova su ljudskog napretka i uspjeha</p>
-  </blockquote>
-  <cite>neimenovani autor</cite>
+        <h3>Blockquote i cite elementi</h3>
+        <blockquote>
+          <p>upornost i volja osnova su ljudskog napretka i uspjeha</p>
+        </blockquote>
+        <cite>neimenovani autor</cite>
       </section>
-      <section class="blok siroki">
+      <section class="blok s-liste">
         <h3>Liste</h3>
-  <p>Imamo uređene(ol), neuređene(ul) i definition liste(dl)</p>
-  <h4>OL Liste</h4>
-  <p>Danas imamo:</p>
-  <ol reversed type="a" start="4">
-    <li>Engleski</li>
-    <li>Matematika</li>
-    <li>Hrvatski</li>
-  </ol>
+        <p>Imamo uređene(ol), neuređene(ul) i definition liste(dl)</p>
+        <h4>OL Liste</h4>
+        <p>Danas imamo:</p>
+        <ol reversed type="a" start="4">
+          <li>Engleski</li>
+          <li>Matematika</li>
+          <li>Hrvatski</li>
+        </ol>
 
-  <h4>UL Liste</h4>
-  <ul type="square">
-    <li>stavka 1</li>
-    <li>stavka 2</li>
-    <li>stavka 3</li>
-  </ul>
-
-  <h4>Definition List</h4>
-  <dl>
-    <dt>Struja</dt>
-    <dd>Usmjereno gibanje elektrona kroz vodič</dd>
-    <dt>Napon</dt>
-    <dd>Razlika potencijala između 2 točke</dd>
-  </dl>
-
-  <ul>
-    <li>A</li>
-    <li>B</li>
-    <ol>
-      <li>B1</li>
-      <li>B2</li>
-      <ul type="square">
-        <li>B2a</li>
+        <h4>UL Liste</h4>
         <ul type="square">
-          <li>B2aa</li>
-          <li>B2ab</li>
+          <li>stavka 1</li>
+          <li>stavka 2</li>
+          <li>stavka 3</li>
         </ul>
-        <li>B2b</li>
-        <li>B2c</li>
-      </ul>
-      <li>B3</li>
-      <ol>
-        <li>B31</li>
-        <li>B32</li>
-      </ol>
-    </ol>
-    <li>C</li>
-  </ul>
+
+        <h4>Definition List</h4>
+        <dl>
+          <dt>Struja</dt>
+          <dd>Usmjereno gibanje elektrona kroz vodič</dd>
+          <dt>Napon</dt>
+          <dd>Razlika potencijala između 2 točke</dd>
+        </dl>
+
+        <ul>
+          <li>A</li>
+          <li>B</li>
+          <ol>
+            <li>B1</li>
+            <li>B2</li>
+            <ul type="square">
+              <li>B2a</li>
+              <ul type="square">
+                <li>B2aa</li>
+                <li>B2ab</li>
+              </ul>
+              <li>B2b</li>
+              <li>B2c</li>
+            </ul>
+            <li>B3</li>
+            <ol>
+              <li>B31</li>
+              <li>B32</li>
+            </ol>
+          </ol>
+          <li>C</li>
+        </ul>
       </section>
     </div>
   </main>
+  <script>
+    // svjetlo na kartici prati miš
+    document.querySelectorAll(".kartica, .blok").forEach((k) => {
+      k.addEventListener("pointermove", (e) => {
+        const r = k.getBoundingClientRect();
+        k.style.setProperty("--x", e.clientX - r.left + "px");
+        k.style.setProperty("--y", e.clientY - r.top + "px");
+      });
+    });
+  </script>
 </body>
 
 </html>
