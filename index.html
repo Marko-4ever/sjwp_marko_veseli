@@ -1,41 +1,319 @@
 <!doctype html>
-<html lang="en">
+<html lang="hr">
 
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Vježbe</title>
+  <title>Zadaće | Marko Veseli</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+
+    :root {
+      --bg: #080a14;
+      --card: rgba(255, 255, 255, 0.05);
+      --line: rgba(255, 255, 255, 0.11);
+      --text: #eef0fb;
+      --muted: #9aa0bd;
+    }
+
+    body {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 48px 20px;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      overflow-x: hidden;
+    }
+
+    /* mekane obojene mrlje u pozadini koje se polako pomiču */
+    .blob {
+      position: fixed;
+      width: 55vmax;
+      height: 55vmax;
+      border-radius: 50%;
+      opacity: 0.32;
+      z-index: -1;
+      animation: plutaj 18s ease-in-out infinite alternate;
+    }
+
+    .blob.a {
+      top: -25vmax;
+      left: -20vmax;
+      background: radial-gradient(circle, #6d5dfc, transparent 65%);
+    }
+
+    .blob.b {
+      right: -22vmax;
+      bottom: -28vmax;
+      background: radial-gradient(circle, #00c2b8, transparent 65%);
+      animation-delay: -9s;
+    }
+
+    @keyframes plutaj {
+      to {
+        transform: translate(8vmax, 6vmax) scale(1.15);
+      }
+    }
+
+    @keyframes udi {
+      from {
+        opacity: 0;
+        transform: translateY(18px);
+      }
+    }
+
+    main {
+      width: min(720px, 100%);
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 40px;
+      animation: udi 0.6s ease-out both;
+    }
+
+    h1 {
+      font-size: clamp(3rem, 12vw, 5.5rem);
+      line-height: 1.1;
+      letter-spacing: -0.04em;
+      background: linear-gradient(100deg, #a99cff, #6fe7dd, #ffb3d1, #a99cff);
+      background-size: 300% 100%;
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      animation: preljev 10s linear infinite;
+    }
+
+    @keyframes preljev {
+      to {
+        background-position: -300% 0;
+      }
+    }
+
+    header p {
+      color: var(--muted);
+      margin-top: 8px;
+      font-size: 1.05rem;
+    }
+
+    .zadace {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: 16px;
+    }
+
+    .zadace li {
+      animation: udi 0.6s ease-out both;
+    }
+
+    .zadace li:nth-child(1) { animation-delay: 0.1s; --boja: #a99cff; }
+    .zadace li:nth-child(2) { animation-delay: 0.2s; --boja: #6fe7dd; }
+    .zadace li:nth-child(3) { animation-delay: 0.3s; --boja: #ffb3d1; }
+    .zadace li:nth-child(4) { animation-delay: 0.4s; --boja: #ffd27a; }
+
+    .kartica {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      height: 100%;
+      padding: 22px;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      background: var(--card);
+      color: inherit;
+      text-decoration: none;
+      transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
+    }
+
+    a.kartica:hover,
+    a.kartica:focus-visible {
+      transform: translateY(-5px);
+      border-color: var(--boja);
+      box-shadow: 0 14px 40px -16px var(--boja);
+      outline: none;
+    }
+
+    .broj {
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      background: var(--boja);
+      color: var(--bg);
+      font-weight: 800;
+      font-size: 1.15rem;
+    }
+
+    .naslov {
+      display: block;
+      font-weight: 700;
+      font-size: 1.15rem;
+    }
+
+    .opis {
+      display: block;
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin-top: 2px;
+    }
+
+    .strelica {
+      margin-left: auto;
+      font-size: 1.4rem;
+      color: var(--boja);
+      transition: transform 0.25s;
+    }
+
+    a.kartica:hover .strelica {
+      transform: translateX(6px);
+    }
+
+    /* prazne zadaće, još nemaju link */
+    .prazna {
+      border-style: dashed;
+      opacity: 0.55;
+    }
+
+
+    /* ostali sadržaj stranice */
+    body { display: block; }
+    main { margin: 0 auto; width: min(820px, 100%); }
+    .sadrzaj {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr));
+      gap: 16px;
+      margin-top: 16px;
+    }
+    .blok {
+      min-width: 0;
+      padding: 26px;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      background: var(--card);
+      line-height: 1.7;
+      animation: udi 0.6s ease-out 0.5s both;
+    }
+    .siroki { grid-column: 1 / -1; }
+    .blok h1, .blok h3 { font-size: 1.25rem; line-height: 1.4; letter-spacing: 0; margin-bottom: 12px; }
+    .blok h1, .blok h3 {
+      background: none;
+      color: #a99cff;
+      animation: none;
+    }
+    .blok h4 { color: #6fe7dd; margin: 18px 0 6px; }
+    .blok img, .blok iframe { display: block; width: 100%; border: 0; border-radius: 12px; }
+    .blok img { height: auto; }
+    .blok iframe { height: auto; aspect-ratio: 16 / 9; }
+    .blok br { display: none; }
+    .blok iframe + br + iframe { margin-top: 16px; }
+    .blok ul, .blok ol:not(.zadace) { padding-left: 24px; }
+    .blok li { animation: none; }
+    mark { background: #ffd27a; color: var(--bg); padding: 1px 7px; border-radius: 6px; }
+    code { background: rgba(111, 231, 221, 0.12); color: #6fe7dd; padding: 3px 8px; border-radius: 6px; }
+    var { font-size: 1.4rem; }
+    blockquote { border-left: 4px solid #ffb3d1; padding-left: 16px; font-size: 1.15rem; font-style: italic; }
+    cite { display: block; margin-top: 8px; color: var(--muted); }
+    dt { font-weight: 700; color: #ffd27a; }
+    dd { margin: 0 0 8px 20px; }
+
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
 </head>
 
 <body>
-  <h1>Zadace:</h1>
-  <ol>
-    <li><a href="./zadace/zadaca1.html">zadaca</a></li>
-    <li><a href="./ispitna_css_position/index.html">zadaca</a></li>
-    <li>zadaca</li>
-    <li>zadaca</li>
-  </ol>
-  <h1>Slika iz lokalnog repozitorija</h1>
+  <div class="blob a"></div>
+  <div class="blob b"></div>
+
+  <main>
+    <header>
+      <h1>Zadaće</h1>
+      <p>Marko Veseli · SJWP</p>
+    </header>
+
+    <ol class="zadace">
+      <li>
+        <a class="kartica" href="./zadace/zadaca1.html">
+          <span class="broj">01</span>
+          <span>
+            <span class="naslov">Zadaća 1</span>
+            <span class="opis">Domaći kruh</span>
+          </span>
+          <span class="strelica" aria-hidden="true">→</span>
+        </a>
+      </li>
+      <li>
+        <a class="kartica" href="./ispitna_css_position/index.html">
+          <span class="broj">02</span>
+          <span>
+            <span class="naslov">Zadaća 2</span>
+            <span class="opis">CSS position</span>
+          </span>
+          <span class="strelica" aria-hidden="true">→</span>
+        </a>
+      </li>
+      <li>
+        <div class="kartica prazna">
+          <span class="broj">03</span>
+          <span>
+            <span class="naslov">Zadaća 3</span>
+            <span class="opis">Uskoro</span>
+          </span>
+        </div>
+      </li>
+      <li>
+        <div class="kartica prazna">
+          <span class="broj">04</span>
+          <span>
+            <span class="naslov">Zadaća 4</span>
+            <span class="opis">Uskoro</span>
+          </span>
+        </div>
+      </li>
+    </ol>
+
+    <div class="sadrzaj">
+      <section class="blok siroki">
+        <h1>Slika iz lokalnog repozitorija</h1>
   <img src="./slike/honda.avif" alt="slika honde" width="800" />
-
-  <!--Mark tag-->
+      </section>
+      <section class="blok">
+        <!--Mark tag-->
   <p>Danas je <mark>sunčan</mark> dan</p>
-
-  <!--superscript i var-->
+      </section>
+      <section class="blok">
+        <!--superscript i var-->
   <h3>Pitagorin poučak</h3>
   <p>
     <var>a<sup>2</sup> + b<sup>2</sup> = c<sup>2</sup></var>
   </p>
-
-  <!-- Code tag -->
+      </section>
+      <section class="blok">
+        <!-- Code tag -->
   <h3>Prikaz koda</h3>
   <p>Za definiranje varijable u C koristimo <code>int a = 3;</code></p>
-
-  <!-- sub element -->
+      </section>
+      <section class="blok">
+        <!-- sub element -->
   <h3>Sub element</h3>
   <p>H<sub>2</sub>O</p>
-
-  <!-- dodavanje youtub linka i dijela mape -->
+      </section>
+      <section class="blok siroki">
+        <!-- dodavanje youtub linka i dijela mape -->
   <h3>Youtube link</h3>
   <iframe width="560" height="315" src="https://www.youtube.com/embed/6Jx9si0irjc?si=QVAyPE-UiNBhPyLB"
     title="YouTube video player" frameborder="0" allow="
@@ -52,15 +330,17 @@
     src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d7965.741208993477!2d18.18246134547759!3d45.09968599317183!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x4765dfbbc8b22da1%3A0x60e7a9f0cb33799a!2sMesnica%20Bebrinka!5e0!3m2!1shr!2shr!4v1790246249210!5m2!1shr!2shr"
     width="600" height="450" style="border: 0" allowfullscreen="" loading="lazy"
     referrerpolicy="strict-origin-when-cross-origin"></iframe>
-
-  <!-- Blockquote i cite elementi -->
+      </section>
+      <section class="blok siroki">
+        <!-- Blockquote i cite elementi -->
   <h3>Blockquote i cite elementi</h3>
   <blockquote>
     <p>upornost i volja osnova su ljudskog napretka i uspjeha</p>
   </blockquote>
   <cite>neimenovani autor</cite>
-
-  <h3>Liste</h3>
+      </section>
+      <section class="blok siroki">
+        <h3>Liste</h3>
   <p>Imamo uređene(ol), neuređene(ul) i definition liste(dl)</p>
   <h4>OL Liste</h4>
   <p>Danas imamo:</p>
@@ -108,6 +388,9 @@
     </ol>
     <li>C</li>
   </ul>
+      </section>
+    </div>
+  </main>
 </body>
 
 </html>
